@@ -12,6 +12,10 @@ Ab Windows-Version **1.10.0** kannst du einen Planeten oder Mond direkt auf der 
 
 Ab Windows-Version **1.11.0** öffnet ein Klick auf einen Planeten oder Mond seine eigene Oberflächenkarte. Dort kannst du einzelne Standorte als Tourstopps auswählen. **Standortliste** zeigt dieselben Ziele nach Namen. **Systemkarte** bringt dich zur vorherigen Kartenansicht zurück.
 
+Ab Windows-Version **1.12.0** zeigt die Oberflächenkarte sechs Geländeillustrationen für Fels, Wüste, Eis, Küsten, Stadtlandschaften und Wolkenbänder. Die Bilder sind in der App enthalten und erscheinen auch offline. Du kannst Orte direkt über die Markierungen als Stopps auswählen.
+
+Vier Texturen wurden für Hauling Dispatch erstellt. Die Wolkenkarte verwendet Cassini-Aufnahmen von NASA/JPL/Space Science Institute. Die gemäßigte Variante verwendet eine Aufnahme von Joshua Stevens/NASA Earth Observatory mit Landsat-Daten des USGS. [Cassini-Wolkenkarte](https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/) · [Landsat-Aufnahme](https://science.nasa.gov/earth/earth-observatory/making-waves-in-marlborough-sounds-91668/)
+
 Die Auswahl enthält **541 Oberflächenstandorte**. Davon stammen 431 in Stanton, 80 in Pyro und Levski auf Delamar aus [Star Citizen 4.10.3 LIVE](https://github.com/StarCitizenWiki/scunpacked-data/blob/1ee423cdec5c9667d1ce9b4f2481cdeb3e9c5dd0/starmap_positions.json). Die übrigen 29 Orte auf Nyx I stammen aus dem [Star Citizen Location Finder für Alpha 5.0](https://robertsspaceindustries.com/community-hub/post/star-citizen-location-finder-and-interactive-map-BoWR5mGrDzGCe). Hauling Dispatch zeichnet die Nyx-I-Standorte in einer festen Ausrichtung um den Planeten.
 
 Hauling Dispatch ist ein inoffizielles Fan-Projekt.
