@@ -27,7 +27,7 @@ jobs:
 
       - name: Verify and extract the 1.13.0 source archive
         run: |
-          $archive = Join-Path $env:GITHUB_WORKSPACE 'Hauling-Dispatch.zip'
+          $archive = Join-Path $env:GITHUB_WORKSPACE 'Hauling-Dispatch-1.13.0-source.zip'
           $source = Join-Path $env:RUNNER_TEMP 'hauling-source'
           $sourceHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
           if ($sourceHash -ne $env:SOURCE_ARCHIVE_SHA256) {
