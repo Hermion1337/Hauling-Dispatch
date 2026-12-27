@@ -1,0 +1,91 @@
+name: Build Windows 1.13.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_VERSION: '1.13.0'
+  DOTNET_SDK_VERSION: '10.0.405'
+  SOURCE_ARCHIVE_SHA256: '043e5248d3faae8e9b50886919f8a1d28c5d6585a153cb61f88923645b174a55'
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Check out the workflow commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify and extract the 1.13.0 source archive
+        run: |
+          $archive = Join-Path $env:GITHUB_WORKSPACE 'Hauling-Dispatch.zip'
+          $source = Join-Path $env:RUNNER_TEMP 'hauling-source'
+          $sourceHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+          if ($sourceHash -ne $env:SOURCE_ARCHIVE_SHA256) {
+              throw "The source archive SHA-256 does not match the pinned 1.13.0 archive: $sourceHash"
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $source
+          $version = (Get-Content -LiteralPath (Join-Path $source 'VERSION') -Raw).Trim()
+          if ($version -ne $env:APP_VERSION) {
+              throw "Expected source version $env:APP_VERSION, found $version."
+          }
+
+      - name: Install the pinned .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
+          skip-lts-prepass: true
+
+      - name: Build and verify the installer
+        run: |
+          $source = Join-Path $env:RUNNER_TEMP 'hauling-source'
+          $artifacts = Join-Path $env:RUNNER_TEMP 'hauling-artifacts'
+          Push-Location -LiteralPath $source
+          try {
+              @{ sdk = @{ version = $env:DOTNET_SDK_VERSION; rollForward = 'disable' } } |
+                  ConvertTo-Json | Set-Content -LiteralPath 'global.json' -Encoding utf8
+              $sdkVersion = & dotnet.exe --version
+              if ($LASTEXITCODE -ne 0 -or $sdkVersion -ne $env:DOTNET_SDK_VERSION) {
+                  throw "The required .NET SDK $env:DOTNET_SDK_VERSION was not selected."
+              }
+              & .\desktop\Build-Desktop.ps1
+              & .\packaging\Build-Installer.ps1
+          } finally {
+              Pop-Location
+          }
+
+          $installer = Get-Item -LiteralPath (Join-Path $source 'dist\HaulingDispatch-Setup.exe')
+          $details = $installer.VersionInfo
+          $expectedVersion = [version] "$env:APP_VERSION.0"
+          $fileVersion = [version]::new($details.FileMajorPart, $details.FileMinorPart, $details.FileBuildPart, $details.FilePrivatePart)
+          $productVersion = [version]::new($details.ProductMajorPart, $details.ProductMinorPart, $details.ProductBuildPart, $details.ProductPrivatePart)
+          if ($details.ProductName -ne 'Hauling Dispatch' -or $fileVersion -ne $expectedVersion -or $productVersion -ne $expectedVersion) {
+              throw "Unexpected installer product or version: '$($details.ProductName)' ($fileVersion, $productVersion)."
+          }
+          $signature = Get-AuthenticodeSignature -LiteralPath $installer.FullName
+          if ($signature.Status -ne 'NotSigned') {
+              throw "Expected an unsigned installer for SignPath, found signature status $($signature.Status)."
+          }
+
+          New-Item -ItemType Directory -Path $artifacts | Out-Null
+          $artifact = Join-Path $artifacts 'Setup.exe'
+          Copy-Item -LiteralPath $installer.FullName -Destination $artifact
+          $hash = (Get-FileHash -LiteralPath $artifact -Algorithm SHA256).Hash.ToLowerInvariant()
+          "Unsigned Setup.exe $env:APP_VERSION SHA-256 $hash" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Upload the unsigned installer
+        id: upload-unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Hauling-Dispatch-Windows-1.13.0-unsigned
+          path: ${{ runner.temp }}/hauling-artifacts/Setup.exe
+          if-no-files-found: error
