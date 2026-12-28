@@ -22,6 +22,8 @@ Ab Windows-Version **1.14.0** tragen Kopfleiste, Seitenleiste, Dialogköpfe und 
 
 Ab Windows-Version **1.15.0** sprühen in Hauling und Mining kurze Funkenstöße hinter der Überschrift. Die Animation funktioniert offline. Bei aktivierter Einstellung für reduzierte Bewegung bleibt die Metallfläche statisch. Der Button **Schiffsposition** ist in der Kartenansicht ausgeblendet. Die Setup.exe für 1.15.0 ist unsigniert.
 
+Ab Windows-Version **1.16.0** zeigen die Sternenkarten in Pyro, Stanton und Nyx einen dunklen Weltraumhintergrund, leuchtende Zentralsterne, feine Umlaufbahnen sowie schattierte Planeten und Monde. Beim ersten Start nach einem Update zeigt **Neuigkeiten** die Änderungen auf Deutsch oder Englisch. Den Funkenflug kannst du in Hauling und Mining ein- oder ausschalten. Der Hintergrund ist im Paket enthalten und funktioniert offline.
+
 Die Auswahl enthält **541 Oberflächenstandorte**. Davon stammen 431 in Stanton, 80 in Pyro und Levski auf Delamar aus [Star Citizen 4.10.3 LIVE](https://github.com/StarCitizenWiki/scunpacked-data/blob/1ee423cdec5c9667d1ce9b4f2481cdeb3e9c5dd0/starmap_positions.json). Die übrigen 29 Orte auf Nyx I stammen aus dem [Star Citizen Location Finder für Alpha 5.0](https://robertsspaceindustries.com/community-hub/post/star-citizen-location-finder-and-interactive-map-BoWR5mGrDzGCe). Hauling Dispatch zeichnet die Nyx-I-Standorte in einer festen Ausrichtung um den Planeten.
 
 Hauling Dispatch ist ein inoffizielles Fan-Projekt.
