@@ -20,6 +20,8 @@ Ab Windows-Version **1.13.0** öffnet ein Klick auf einen Planeten oder Mond des
 
 Ab Windows-Version **1.14.0** tragen Kopfleiste, Seitenleiste, Dialogköpfe und Kartenrahmen eine neue Oberfläche aus rostigem Stahl mit Lüftungsgittern und gelben Warnstreifen. Die Textur ist direkt im Programm enthalten und funktioniert offline. Die Setup.exe für 1.14.0 ist unsigniert.
 
+Ab Windows-Version **1.15.0** sprühen in Hauling und Mining kurze Funkenstöße hinter der Überschrift. Die Animation funktioniert offline. Bei aktivierter Einstellung für reduzierte Bewegung bleibt die Metallfläche statisch. Der Button **Schiffsposition** ist in der Kartenansicht ausgeblendet. Die Setup.exe für 1.15.0 ist unsigniert.
+
 Die Auswahl enthält **541 Oberflächenstandorte**. Davon stammen 431 in Stanton, 80 in Pyro und Levski auf Delamar aus [Star Citizen 4.10.3 LIVE](https://github.com/StarCitizenWiki/scunpacked-data/blob/1ee423cdec5c9667d1ce9b4f2481cdeb3e9c5dd0/starmap_positions.json). Die übrigen 29 Orte auf Nyx I stammen aus dem [Star Citizen Location Finder für Alpha 5.0](https://robertsspaceindustries.com/community-hub/post/star-citizen-location-finder-and-interactive-map-BoWR5mGrDzGCe). Hauling Dispatch zeichnet die Nyx-I-Standorte in einer festen Ausrichtung um den Planeten.
 
 Hauling Dispatch ist ein inoffizielles Fan-Projekt.
